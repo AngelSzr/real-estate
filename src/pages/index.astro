@@ -1,0 +1,222 @@
+---
+import { Image } from "astro:assets";
+import image1 from "../../src/images/pexels-sergio-mingo-1265912-2412772.jpg";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <style>
+      @font-face {
+        font-family: "Quicksand";
+        src: url("../../src/fonts/Quicksand-VariableFont_wght.ttf");
+      }
+      :root {
+        --primary-font: Quicksand;
+        --primary-color: #e3e3e3;
+        --secondary-color: #1b3c53;
+        --terciary-color: #456882;
+        --line-height-titles: 1.8;
+        --line-height-text: 1.6;
+        --letter-spacing-titles: 0.15em;
+        --letter-spacing-text: 0.1em;
+        --smooth-transition: all linear 0.3s;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      * {
+        font-family: var(--primary-font, sans-serif);
+      }
+      nav {
+        display: flex;
+        width: 100%;
+        height: fit-content;
+        justify-content: space-around;
+        padding: 1em 2em;
+        align-items: center;
+        position: fixed;
+        z-index: 10;
+        background: var(--secondary-color);
+        ul {
+          display: flex;
+          width: 60%;
+          justify-content: space-evenly;
+          padding: 0;
+          margin: 0;
+          list-style: none;
+        }
+        ul li a {
+          color: var(--primary-color, white);
+          text-decoration: none;
+        }
+        button {
+          padding: 1em;
+          border: 1px solid var(--primary-color, white);
+          color: var(--primary-color);
+          font-weight: 600;
+          background: transparent;
+          transition: var(--smooth-transition);
+        }
+        button:hover {
+          color: var(--secondary-color, black);
+          background: var(--primary-color, white);
+        }
+      }
+      .hero {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        min-height: 100vh;
+        max-height: 110vh;
+        overflow: hidden;
+        padding: 0 3em;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: url("../../src/images/pexels-sergio-mingo-1265912-2412776.jpg");
+        background-position: center center;
+        background-size: cover;
+        * {
+          z-index: 1;
+        }
+        h1 {
+          color: white;
+          max-width: 50%;
+          letter-spacing: var(--letter-spacing-titles);
+          line-height: var(--line-height-titles);
+        }
+        p {
+          max-width: 80%;
+          letter-spacing: var(--letter-spacing-text);
+          line-height: var(--line-height-text);
+          color: white;
+        }
+      }
+      .hero:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: black;
+        opacity: 0.5;
+        content: "";
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .section-why-choose-us {
+        height: 100vh;
+        width: 100%;
+        max-width: 100%;
+        padding: 3em 2em;
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        > img,
+        > div {
+          max-width: 45%;
+        }
+        img {
+          border-radius: 15px;
+          object-fit: cover;
+        }
+        div {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: stretch;
+        }
+        div h2 {
+          line-height: var(--line-height-titles);
+          letter-spacing: var(--letter-spacing-text);
+          max-width: 75%;
+        }
+        div p {
+          line-height: var(--line-height-text);
+          letter-spacing: var(--letter-spacing-text);
+          max-width: 80%;
+        }
+      }
+    </style>
+    <nav>
+      <ul>
+        <li>
+          <a href="/">Inicio</a>
+        </li>
+        <li>
+          <a href="#about">Sobre Nosotros</a>
+        </li>
+        <li>
+          <a href="#services">Servicios</a>
+        </li>
+        <li>
+          <a href="#blog">Blog</a>
+        </li>
+      </ul>
+      <button> Contactanos </button>
+    </nav>
+    <section class="hero">
+      <h1>
+        Potenciamos tu decisión inmobiliaria con expertise local y visión
+        global.
+      </h1>
+      <p>
+        Somos tu aliado especializado en el sector inmobiliario mexicano. Te
+        brindamos las herramientas, el conocimiento y el acompañamiento
+        necesario para que comprar, vender o invertir en propiedades sea una
+        decisión informada, sencilla y exitosa.
+      </p>
+    </section>
+
+    <section class="section-why-choose-us" id="about">
+      <Image
+        src={image1}
+        alt="Habitación con acabados rústicos"
+        style={"max-height:80%"}
+      />
+      <div>
+        <h2>
+          Encuentra tu hogar en México, con la confianza de expertos locales
+        </h2>
+        <p>
+          En el corazón de un mercado tan dinámico y diverso como el
+          inmobiliario mexicano, nuestra misión es ser tu guía confiable. Más
+          que agentes, somos facilitadores de sueños: desde el primer
+          departamento en la vibrante Ciudad de México, hasta la casa de retiro
+          con vista al Pacífico en Puerto Vallarta, o la inversión inteligente
+          en el creciente mercado de Mérida.
+        </p>
+        <p>
+          Conocemos a profundidad las particularidades de cada región: la
+          plusvalía, los reglamentos de condominio, las tendencias de
+          financiamiento y el valor real de una propiedad. Combinamos el trato
+          personalizado de siempre con la tecnología más avanzada para que tu
+          experiencia de compra, venta o renta sea transparente, segura y
+          exitosa.
+        </p>
+        <p>
+          <strong> Tu patrimonio es nuestra mayor responsabilidad. </strong>
+        </p>
+      </div>
+    </section>
+
+    <footer></footer>
+  </body>
+</html>
